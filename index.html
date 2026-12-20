@@ -1,14 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="5pqoOJDxTzDocPhuSeot-j-OU77S5YwKPssvz04_zyM" />
+<meta name="google-site-verification" content="5pqoOJDxTzDocPhuSeot-j-OU77S5YwKPssvz04_zyM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Jishu Barman | Official Website</title>
-
 <meta name="description" content="Jishu Barman is an independent music artist from Nalbari, Assam, India. Discover his music, biography and latest releases.">
-
 <meta name="author" content="Jishu Barman">
 
 <style>
@@ -18,9 +17,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: #090909;
@@ -143,9 +140,7 @@ h2 {
     color: black;
 }
 
-.upcoming {
-    background: #141414;
-}
+.upcoming { background: #141414; }
 
 footer {
     padding: 35px 15px;
@@ -156,18 +151,90 @@ footer {
     line-height: 2;
 }
 
+/* PHOTO GALLERY */
+
+.photo-gallery {
+    background: #090909;
+    padding: 80px 6%;
+}
+
+.gallery-subtitle {
+    color: #999;
+    margin-top: -15px;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid #292929;
+    transition: transform .3s, opacity .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+    opacity: .85;
+}
+
+/* FULL SCREEN PHOTO VIEWER */
+
+#photoViewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.97);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#photoViewer img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+#photoViewer .close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 42px;
+    color: white;
+    cursor: pointer;
+}
+
 @media(max-width:600px) {
     header {
         flex-direction: column;
         gap: 20px;
     }
 
-    nav a {
-        margin: 0 7px;
-    }
+    nav a { margin: 0 7px; }
 
-    section {
-        padding: 60px 6%;
+    section { padding: 60px 6%; }
+
+    .gallery-grid { gap: 9px; }
+
+    .gallery-grid img { height: 180px; }
+}
+
+@media(min-width:800px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 </style>
@@ -177,9 +244,9 @@ footer {
 
 <header>
     <div class="logo">JISHU BARMAN</div>
-
     <nav>
         <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
         <a href="#music">Music</a>
         <a href="#connect">Connect</a>
     </nav>
@@ -188,163 +255,178 @@ footer {
 <!-- HOME -->
 
 <div class="hero">
-<img src="Picsart_26-05-31_15-24-33-232.jpg" alt="Jishu Barman" style="width:180px; height:180px; object-fit:cover; border-radius:50%; margin-bottom:20px;">
+    <img src="Picsart_26-05-31_15-24-33-232.jpg"
+    alt="Jishu Barman"
+    style="width:180px;height:180px;object-fit:cover;border-radius:50%;margin-bottom:20px;">
+
     <p class="tag">INDEPENDENT MUSIC ARTIST</p>
-
     <h1>JISHU BARMAN</h1>
-
     <h3>Feel the Music. Live the Melody.</h3>
 
     <a class="btn"
     href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-    target="_blank">
+    target="_blank" rel="noopener">
     LISTEN NOW
     </a>
-
 </div>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-
     <h2>ABOUT THE ARTIST</h2>
 
     <p>
     JISHU BARMAN
 
-Singer | Songwriter | Music Producer
+    Singer | Songwriter | Music Producer
 
-About the Artist
+    About the Artist
 
-Jishu Barman is an emerging Assamese singer, songwriter, and music producer from Nalbari, Assam, India. With a deep passion for music and creativity, he began his musical journey in 2026, aspiring to create songs that connect with people through emotions, melodies, and meaningful expressions.
+    Jishu Barman is an emerging Assamese singer, songwriter, and music producer from Nalbari, Assam, India. With a deep passion for music and creativity, he began his musical journey in 2026, aspiring to create songs that connect with people through emotions, melodies, and meaningful expressions.
 
-His musical identity is rooted in Assamese music while embracing different musical styles and contemporary sounds. He explores romantic melodies, emotional compositions, soft music, and heartfelt storytelling through his songs.
+    His musical identity is rooted in Assamese music while embracing different musical styles and contemporary sounds. He explores romantic melodies, emotional compositions, soft music, and heartfelt storytelling through his songs.
 
-Early Life & Background
+    Early Life & Background
 
-Originally from Nalbari, Assam, Jishu Barman developed an interest in music and creative expression from an early stage. His connection with Assamese culture and music continues to influence his artistic vision and creative direction.
+    Originally from Nalbari, Assam, Jishu Barman developed an interest in music and creative expression from an early stage. His connection with Assamese culture and music continues to influence his artistic vision and creative direction.
 
-Musical Journey
+    Musical Journey
 
-Jishu Barman officially began his musical journey in 2026. Starting with a passion for creating original music, he gradually began developing his identity as an independent music artist.
+    Jishu Barman officially began his musical journey in 2026. Starting with a passion for creating original music, he gradually began developing his identity as an independent music artist.
 
-His journey represents dedication, creativity, and the desire to share original musical experiences with listeners. Every release marks another step in his ongoing musical journey.
+    His journey represents dedication, creativity, and the desire to share original musical experiences with listeners. Every release marks another step in his ongoing musical journey.
 
-Musical Style & Genre
+    Musical Style & Genre
 
-Jishu Barman explores a variety of musical styles, including:
+    Jishu Barman explores a variety of musical styles, including:
 
-- Assamese Romantic Music
-- Assamese Melodic Songs
-- Emotional & Sad Songs
-- Soft Romantic Music
-- Lo-fi & Reverb Music
-- Hindi Romantic Music
-- Contemporary Music
+    - Assamese Romantic Music
+    - Assamese Melodic Songs
+    - Emotional & Sad Songs
+    - Soft Romantic Music
+    - Lo-fi & Reverb Music
+    - Hindi Romantic Music
+    - Contemporary Music
 
-Discography
+    Discography
 
-Jishu Barman's musical releases include:
+    Jishu Barman's musical releases include:
 
-- Radha Mor
-- Jonaki Alohi
-- Mor Porisoi Tumi
-- Boruxun r Topal
-- Prem R Bahi
-- Tera Mera Afsana
-- Adhoora Ishq
-- Nila Rongor Sador
+    - Radha Mor
+    - Jonaki Alohi
+    - Mor Porisoi Tumi
+    - Boruxun r Topal
+    - Prem R Bahi
+    - Tera Mera Afsana
+    - Adhoora Ishq
+    - Nila Rongor Sador
 
-Artistic Vision
+    Artistic Vision
 
-Jishu Barman aims to create music that touches hearts, tells meaningful stories, and connects with listeners across different generations.
+    Jishu Barman aims to create music that touches hearts, tells meaningful stories, and connects with listeners across different generations.
 
-His vision is to represent Assamese musical creativity on a wider platform and gradually build an international presence while staying connected to his roots.
+    His vision is to represent Assamese musical creativity on a wider platform and gradually build an international presence while staying connected to his roots.
 
-Career
+    Career
 
-Jishu Barman is an independent music artist currently working on developing his musical catalogue and expanding his presence across digital music platforms.
+    Jishu Barman is an independent music artist currently working on developing his musical catalogue and expanding his presence across digital music platforms.
 
-Artist: Jishu Barman
-Profession: Singer, Songwriter & Music Producer
-Origin: Nalbari, Assam, India
-Active Since: 2026
-Genres: Assamese, Romantic, Melodic & Contemporary Music
+    Artist: Jishu Barman
+    Profession: Singer, Songwriter & Music Producer
+    Origin: Nalbari, Assam, India
+    Active Since: 2026
+    Genres: Assamese, Romantic, Melodic & Contemporary Music
 
-Official Presence
+    Official Presence
 
-YouTube: Jishu Barman
-Website: Official Artist Website
+    YouTube: Jishu Barman
+    Website: Official Artist Website
 
-PRESENTED BY JISHU
+    PRESENTED BY JISHU
 
-© 2026 Jishu Barman. All Rights Reserved.
+    © 2026 Jishu Barman. All Rights Reserved.
     </p>
 
     <div class="info">
-    <p><b>Artist:</b> Jishu Barman</p>
-    <p><b>Born:</b> 2004</p>
-    <p><b>Based in:</b> Nalbari, Assam, India</p>
-    <p><b>Profession:</b> Singer, Songwriter & Music Producer</p>
-    <p><b>Active Since:</b> 2026</p>
-    <p><b>Genre:</b> Assamese Romantic & Melodic</p>
-</div>
-
+        <p><b>Artist:</b> Jishu Barman</p>
+        <p><b>Born:</b> 2004</p>
+        <p><b>Based in:</b> Nalbari, Assam, India</p>
+        <p><b>Profession:</b> Singer, Songwriter & Music Producer</p>
+        <p><b>Active Since:</b> 2026</p>
+        <p><b>Genre:</b> Assamese Romantic & Melodic</p>
+    </div>
 </section>
+
+<!-- PHOTO GALLERY -->
+
+<section class="photo-gallery" id="gallery">
+    <h2>MY PHOTO GALLERY</h2>
+    <p class="gallery-subtitle">Captured Moments • JISHU BARMAN</p>
+
+    <div class="gallery-grid">
+
+        <img src="1772513475223.jpg" alt="Jishu Barman photo 1" onclick="openPhoto(this)">
+        <img src="1772086174315%20(1).jpg" alt="Jishu Barman photo 2" onclick="openPhoto(this)">
+        <img src="1776511611765.jpg" alt="Jishu Barman photo 3" onclick="openPhoto(this)">
+        <img src="1774624156252.jpg" alt="Jishu Barman photo 4" onclick="openPhoto(this)">
+        <img src="1793478262996.jpg" alt="Jishu Barman photo 5" onclick="openPhoto(this)">
+        <img src="1777051547953.jpg" alt="Jishu Barman photo 6" onclick="openPhoto(this)">
+        <img src="file_000000000a3482119565f0fedc7fee11.jpg" alt="Jishu Barman photo 7" onclick="openPhoto(this)">
+        <img src="Picsart_26-03-29_15-19-14-651%20(1).jpg" alt="Jishu Barman photo 8" onclick="openPhoto(this)">
+        <img src="file_00000000ab2c8211b88766f763dae23b.jpg" alt="Jishu Barman photo 9" onclick="openPhoto(this)">
+        <img src="file_000000004ed882118e173c7d90574a66.jpg" alt="Jishu Barman photo 10" onclick="openPhoto(this)">
+
+    </div>
+</section>
+
+<!-- PHOTO VIEWER -->
+
+<div id="photoViewer" onclick="closePhoto()">
+    <span class="close">&times;</span>
+    <img id="largePhoto" src="" alt="Full size photo">
+</div>
 
 <!-- MUSIC -->
 
 <section id="music">
-
     <h2>MY MUSIC</h2>
 
     <div class="music-card">
-
         <h3>Tumak Loi Jam</h3>
-
         <p>Discover my music on Spotify.</p>
 
         <a class="btn"
         href="https://open.spotify.com/track/3AjL1hOV8Gd1nrzptOTFHc"
-        target="_blank">
+        target="_blank" rel="noopener">
         PLAY SONG
         </a>
-
     </div>
 
     <div class="music-card">
-
         <h3>Explore All Releases</h3>
-
         <p>Listen to all my released songs.</p>
 
         <a class="btn"
         href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-        target="_blank">
+        target="_blank" rel="noopener">
         ALL MUSIC
         </a>
-
     </div>
-
 </section>
 
 <!-- UPCOMING -->
 
 <section class="upcoming">
-
     <h2>UPCOMING RELEASES</h2>
-
     <p style="color:#aaa;">
     New music coming soon.
     Stay connected for updates.
     </p>
-
 </section>
 
 <!-- SOCIAL LINKS -->
 
 <section id="connect">
-
     <h2>CONNECT WITH ME</h2>
 
     <p style="color:#aaa;">
@@ -352,40 +434,37 @@ PRESENTED BY JISHU
     </p>
 
     <div class="links">
-
         <a href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-        target="_blank" rel="noopener">
-        Spotify
-        </a>
+        target="_blank" rel="noopener">Spotify</a>
 
         <a href="https://www.instagram.com/jiiishuu_/"
-        target="_blank" rel="noopener">
-        Instagram
-        </a>
+        target="_blank" rel="noopener">Instagram</a>
 
         <a href="https://youtube.com/@jishubarman_official"
-        target="_blank" rel="noopener">
-        YouTube
-        </a>
+        target="_blank" rel="noopener">YouTube</a>
 
         <a href="https://music.apple.com/us/artist/jishu-barman/1896066984"
-target="_blank" rel="noopener">
-Apple Music
-</a>
-
+        target="_blank" rel="noopener">Apple Music</a>
     </div>
-
 </section>
 
 <footer>
-
     © 2026 Jishu Barman
-
     <br>
-
     Official Artist Website
-
 </footer>
 
+<script>
+function openPhoto(photo) {
+    document.getElementById("largePhoto").src = photo.src;
+    document.getElementById("photoViewer").style.display = "flex";
+}
+
+function closePhoto() {
+    document.getElementById("photoViewer").style.display = "none";
+    document.getElementById("largePhoto").src = "";
+}
+</script>
+
 </body>
-  </html>
+</html>
