@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,8 +32,12 @@
 
 <style>
 :root{
---bg:#0b0907;--panel:#15110c;--gold:#c9a467;
---light:#ead2a2;--text:#f5f0e7;--muted:#aaa092;
+--bg:#0b0907;
+--panel:#15110c;
+--gold:#c9a467;
+--light:#ead2a2;
+--text:#f5f0e7;
+--muted:#aaa092;
 --line:rgba(201,164,103,.25);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -43,13 +48,15 @@ img{max-width:100%;display:block}
 .container{width:min(1120px,calc(100% - 40px));margin:auto}
 .eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;font-weight:700}
 .heading{font:400 clamp(35px,6vw,58px)/1.15 "Playfair Display",serif;color:var(--light);margin:12px 0}
+
 header{position:sticky;top:0;z-index:10;background:#0b0907ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
 .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font:500 20px "Playfair Display",serif;letter-spacing:2px;color:var(--light)}
 nav{display:flex;gap:27px}
 nav a{font-size:10px;letter-spacing:2px;color:#c7bdad}
 nav a:hover{color:var(--light)}
-.hero{min-height:690px;display:grid;place-items:center;text-align:center;padding:75px 20px;background:radial-gradient(ellipse at center, #49331c 0%,#171008 43%,#0b0907 78%);position:relative;overflow:hidden}
+
+.hero{min-height:690px;display:grid;place-items:center;text-align:center;padding:75px 20px;background:radial-gradient(ellipse at center,#49331c 0%,#171008 43%,#0b0907 78%);position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;width:650px;height:650px;border:1px solid #c9a46720;border-radius:50%}
 .hero:after{width:850px;height:850px}
 .hero-content{position:relative;z-index:1}
@@ -61,6 +68,7 @@ nav a:hover{color:var(--light)}
 .btn{display:inline-block;padding:13px 23px;border:1px solid var(--gold);color:var(--light);font-size:10px;font-weight:700;letter-spacing:2px;transition:.25s}
 .btn.primary{background:linear-gradient(120deg,#a77d43,#ead2a2);color:#140e07;border:0}
 .btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #c9a46730}
+
 section{padding:100px 0}
 .about{background:#100d09}
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
@@ -71,34 +79,40 @@ section{padding:100px 0}
 .fact small{display:block;color:var(--gold);font-size:10px;letter-spacing:1px}
 .fact strong{font-size:12px;font-weight:500}
 .center{text-align:center;margin-bottom:42px}
+
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .gallery button{border:1px solid var(--line);background:var(--panel);padding:0;cursor:pointer;overflow:hidden;aspect-ratio:4/5}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gallery button:hover img{transform:scale(1.06)}
+
 .music{background:#100d09}
-.music-card{max-width:850px;margin:auto;border:1px solid var(--line);background:linear-gradient(120deg,#21170d,#100d09);padding:35px;display:flex;align-items:center;gap:30px}
-.music-art{width:145px;height:145px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--gold);background:linear-gradient(145deg,#533b20,#130e08);font:55px "Playfair Display",serif;color:var(--light)}
-.music-card p{color:var(--muted);font-size:13px;margin:12px 0 20px}
+.spotify-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.spotify-item{min-width:0;padding:8px;background:linear-gradient(120deg,#21170d,#100d09);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+.spotify-item:hover{border-color:var(--gold);transform:translateY(-3px)}
+.spotify-item iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+
 .upcoming{text-align:center;background:radial-gradient(ellipse at center,#302113,#0b0907 70%)}
 .upcoming p,.connect p{color:var(--muted);font-size:14px}
 .connect{text-align:center}
 .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
 .socials a{border:1px solid var(--line);padding:13px 20px;color:var(--light);font-size:10px;letter-spacing:2px}
 .socials a:hover{background:var(--gold);color:#100c07}
+
 footer{text-align:center;border-top:1px solid var(--line);padding:30px 15px;color:#847969;font-size:10px;letter-spacing:2px}
 footer strong{display:block;color:var(--light);font:20px "Playfair Display",serif;margin-bottom:8px}
+
 .viewer{display:none;position:fixed;inset:0;z-index:99;background:#000e;align-items:center;justify-content:center;padding:25px}
 .viewer.open{display:flex}
 .viewer img{max-height:85vh;max-width:90vw;object-fit:contain}
 .close{position:absolute;top:20px;right:25px;background:none;border:0;color:white;font-size:40px;cursor:pointer}
+
 @media(max-width:700px){
  nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
  nav a{font-size:9px;letter-spacing:1px}
  .about-grid{grid-template-columns:1fr;gap:30px}
  .about-art{min-height:230px}
  .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
- .music-card{display:block;padding:25px}
- .music-art{margin-bottom:25px}
+ .spotify-grid{grid-template-columns:1fr}
  section{padding:75px 0}
 }
 @media(max-width:420px){
@@ -124,6 +138,7 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
 </header>
 
 <main>
+
 <section class="hero" id="home">
  <div class="hero-content">
   <div class="portrait">
@@ -133,7 +148,7 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
   <h1>Jishu Barman</h1>
   <p class="subtitle">FEEL THE MUSIC. LIVE THE MELODY.</p>
   <div class="actions">
-   <a class="btn primary" href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank">LISTEN ON SPOTIFY ↗</a>
+   <a class="btn primary" href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank" rel="noopener">LISTEN ON SPOTIFY ↗</a>
    <a class="btn" href="#about">DISCOVER MY STORY</a>
   </div>
  </div>
@@ -168,18 +183,18 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
    <h2 class="heading">Photo Gallery</h2>
    <p style="color:var(--muted)">A few moments from the journey.</p>
   </div>
+
   <div class="gallery">
-   <button><img src="Jishu barman 1.jpg" alt="Jishu Barman photo 1"></button>
-   <button><img src="Jishu Barman 2 .jpg" alt="Jishu Barman photo 2"></button>
-   <button><img src="Jishu Barman 3.jpg" alt="Jishu Barman photo 3"></button>
-   <button><img src="Jishu Barman 4.jpg" alt="Jishu Barman photo 4"></button>
-   <button><img src="Jishu Barman 5.jpg" alt="Jishu Barman photo 5"></button>
-   <button><img src="Jishu Barman 6.jpg" alt="Jishu Barman photo 6"></button>
-   <button><img src="Jishu Barman 7.jpg" alt="Jishu Barman photo 7"></button>
-   <button><img src="Jishu Barman 8.jpg" alt="Jishu Barman photo 8"></button>
-   <button><img src="Jishu Barman 9 .jpg" alt="Jishu Barman photo 9"></button>
-   <button><img src="Jishu Barman10.jpg" alt="Jishu Barman photo 10"></button>
-   <button><img src="Jishu 9 .jpg" alt="Jishu Barman photo 11"></button>
+   <button type="button"><img src="Jishu barman 1.jpg" alt="Jishu Barman photo 1"></button>
+   <button type="button"><img src="Jishu Barman 2 .jpg" alt="Jishu Barman photo 2"></button>
+   <button type="button"><img src="Jishu Barman 4.jpg" alt="Jishu Barman photo 4"></button>
+   <button type="button"><img src="Jishu Barman 5.jpg" alt="Jishu Barman photo 5"></button>
+   <button type="button"><img src="Jishu Barman 6.jpg" alt="Jishu Barman photo 6"></button>
+   <button type="button"><img src="Jishu Barman 7.jpg" alt="Jishu Barman photo 7"></button>
+   <button type="button"><img src="Jishu Barman 8.jpg" alt="Jishu Barman photo 8"></button>
+   <button type="button"><img src="Jishu Barman 9 .jpg" alt="Jishu Barman photo 9"></button>
+   <button type="button"><img src="Jishu Barman10.jpg" alt="Jishu Barman photo 10"></button>
+   <button type="button"><img src="Jishu 9 .jpg" alt="Jishu Barman photo 11"></button>
   </div>
  </div>
 </section>
@@ -187,19 +202,57 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
 <section class="music" id="music">
  <div class="container">
   <div class="center">
-   <div class="eyebrow">LISTEN TO MY MUSIC</div>
-   <h2 class="heading">Made to be felt.</h2>
-   <p style="color:var(--muted)">Explore the latest track and discover the music.</p>
+   <div class="eyebrow">OFFICIAL RELEASES</div>
+   <h2 class="heading">My Discography</h2>
+   <p style="color:var(--muted)">Every song has a story. Listen on Spotify.</p>
   </div>
-  <div class="music-card">
-   <div class="music-art">JB</div>
-   <div>
-    <div class="eyebrow">FEATURED RELEASE</div>
-    <h2 class="heading" style="font-size:38px">Tumak Loi Jam</h2>
-    <p>Listen to the song on Spotify, or visit the artist profile to explore all releases.</p>
-    <a class="btn primary" href="https://open.spotify.com/track/3AjL1hOV8Gd1nrzptOTFHc" target="_blank">PLAY SONG ↗</a>
-    <a class="btn" href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank">ALL RELEASES ↗</a>
+
+  <div class="spotify-grid">
+
+   <div class="spotify-item">
+    <iframe
+     src="https://open.spotify.com/embed/track/3AjL1hOV8Gd1nrzptOTFHc?utm_source=generator"
+     height="152"
+     loading="lazy"
+     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+     title="Jishu Barman Spotify track 1">
+    </iframe>
    </div>
+
+   <div class="spotify-item">
+    <iframe
+     src="https://open.spotify.com/embed/track/4DenOaZf5i5WU6An9GKn7C?utm_source=generator"
+     height="152"
+     loading="lazy"
+     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+     title="Jishu Barman Spotify track 2">
+    </iframe>
+   </div>
+
+   <div class="spotify-item">
+    <iframe
+     src="https://open.spotify.com/embed/track/1YHUVY9pKURhYwZ9dAflg8?utm_source=generator"
+     height="152"
+     loading="lazy"
+     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+     title="Jishu Barman Spotify track 3">
+    </iframe>
+   </div>
+
+   <div class="spotify-item">
+    <iframe
+     src="https://open.spotify.com/embed/track/7iJbnR0Ex6OFCmEiFZX6mT?utm_source=generator"
+     height="152"
+     loading="lazy"
+     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+     title="Jishu Barman Spotify track 4">
+    </iframe>
+   </div>
+
+  </div>
+
+  <div class="center" style="margin-top:35px;margin-bottom:0">
+   <a class="btn primary" href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank" rel="noopener">EXPLORE ALL SONGS ON SPOTIFY ↗</a>
   </div>
  </div>
 </section>
@@ -218,13 +271,14 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
   <h2 class="heading">Follow the journey.</h2>
   <p>For new music, videos and updates, connect with me.</p>
   <div class="socials">
-   <a href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank">SPOTIFY ↗</a>
-   <a href="https://www.instagram.com/jiiishuu_/" target="_blank">INSTAGRAM ↗</a>
-   <a href="https://youtube.com/@jishubarman_official" target="_blank">YOUTUBE ↗</a>
-   <a href="https://music.apple.com/us/artist/jishu-barman/1896066984" target="_blank">APPLE MUSIC ↗</a>
+   <a href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a" target="_blank" rel="noopener">SPOTIFY ↗</a>
+   <a href="https://www.instagram.com/jiiishuu_/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+   <a href="https://youtube.com/@jishubarman_official" target="_blank" rel="noopener">YOUTUBE ↗</a>
+   <a href="https://music.apple.com/us/artist/jishu-barman/1896066984" target="_blank" rel="noopener">APPLE MUSIC ↗</a>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -241,22 +295,26 @@ footer strong{display:block;color:var(--light);font:20px "Playfair Display",seri
 <script>
 const viewer=document.getElementById("viewer");
 const viewerImage=document.getElementById("viewerImage");
+
 document.querySelectorAll(".gallery button").forEach(button=>{
  button.addEventListener("click",()=>{
   viewerImage.src=button.querySelector("img").src;
   viewer.classList.add("open");
  });
 });
+
 document.getElementById("close").addEventListener("click",()=>{
  viewer.classList.remove("open");
  viewerImage.src="";
 });
+
 viewer.addEventListener("click",event=>{
  if(event.target===viewer){
   viewer.classList.remove("open");
   viewerImage.src="";
  }
 });
+
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"){
   viewer.classList.remove("open");
@@ -264,5 +322,6 @@ document.addEventListener("keydown",event=>{
  }
 });
 </script>
+
 </body>
 </html>
