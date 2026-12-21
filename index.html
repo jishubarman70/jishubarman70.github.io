@@ -2,468 +2,732 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="5pqoOJDxTzDocPhuSeot-j-OU77S5YwKPssvz04_zyM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="5pqoOJDxTzDocPhuSeot-j-OU77S5YwKPssvz04_zyM">
 
 <title>Jishu Barman | Official Website</title>
-<meta name="description" content="Jishu Barman is an independent music artist from Nalbari, Assam, India. Discover his music, biography and latest releases.">
+<meta name="description" content="Discover Jishu Barman, independent Assamese music artist from Nalbari, Assam, India. Explore music, biography and official releases.">
 <meta name="author" content="Jishu Barman">
+<meta name="theme-color" content="#090806">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg:#090806;
+  --gold:#d6ad62;
+  --light:#f3dba5;
+  --muted:#aaa08e;
+  --card:#17130e;
 }
 
-html { scroll-behavior: smooth; }
-
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-    background: #090909;
-    color: #fff;
-    font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:#f8f4eb;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
+a {text-decoration:none}
+
+/* INTRO ANIMATION */
+
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#080705;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  animation:introOut 1s ease 4s forwards;
+}
+
+.intro-photo {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.48;
+  filter:brightness(.55);
+  animation:zoom 4.5s ease forwards;
+}
+
+.intro-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.35),
+    rgba(0,0,0,.65),
+    #080705
+  );
+}
+
+.intro-content {
+  position:relative;
+  z-index:2;
+  padding:20px;
+  animation:reveal 1.5s ease both;
+}
+
+.intro-content h1 {
+  color:var(--light);
+  font-family:Georgia,serif;
+  font-weight:normal;
+  letter-spacing:6px;
+  font-size:clamp(35px,8vw,75px);
+  text-shadow:0 0 30px rgba(214,173,98,.3);
+}
+
+.intro-content p {
+  color:#e5d4b4;
+  letter-spacing:5px;
+  font-size:10px;
+  margin-top:18px;
+}
+
+.intro-line {
+  height:1px;
+  width:65px;
+  background:var(--gold);
+  margin:22px auto;
+}
+
+.intro-footer {
+  position:absolute;
+  bottom:40px;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  z-index:2;
+}
+
+@keyframes zoom {
+  from {transform:scale(1)}
+  to {transform:scale(1.13)}
+}
+@keyframes reveal {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes introOut {
+  to {opacity:0;visibility:hidden;pointer-events:none}
+}
+
+/* HEADER */
 
 header {
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #252525;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 8%;
+  background:rgba(9,8,6,.96);
+  border-bottom:1px solid rgba(214,173,98,.22);
+  backdrop-filter:blur(12px);
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 3px;
+  font-family:Georgia,serif;
+  font-size:21px;
+  letter-spacing:3px;
+  color:var(--light);
 }
 
-nav a {
-    color: #aaa;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 13px;
+nav {
+  display:flex;
+  gap:25px;
 }
+nav a {
+  font-size:11px;
+  color:#c8bdab;
+  letter-spacing:1px;
+  transition:.3s;
+}
+nav a:hover {color:var(--gold)}
+
+/* HERO */
 
 .hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
-    background: radial-gradient(circle, #292929, #090909 70%);
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:65px 20px;
+  background:
+    radial-gradient(ellipse at center,#332516 0%,#171108 38%,#090806 78%);
 }
 
-.hero .tag {
-    color: #aaa;
-    letter-spacing: 5px;
-    font-size: 12px;
+.hero-photo {
+  width:190px;
+  height:190px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  padding:5px;
+  box-shadow:0 0 45px rgba(214,173,98,.2);
+  margin-bottom:30px;
+}
+
+.tag {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:5px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 9vw, 85px);
-    margin: 25px 0;
-    letter-spacing: 4px;
+  font-family:Georgia,serif;
+  color:var(--light);
+  font-size:clamp(40px,9vw,88px);
+  font-weight:normal;
+  letter-spacing:5px;
+  margin:22px 0;
 }
 
 .hero h3 {
-    color: #aaa;
-    font-weight: normal;
+  font-size:14px;
+  color:#c6b9a4;
+  font-weight:normal;
+  letter-spacing:2px;
 }
 
-.btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 15px 32px;
-    background: white;
-    color: black;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
+.gold-btn {
+  display:inline-block;
+  margin-top:30px;
+  padding:16px 34px;
+  color:#130e06;
+  background:linear-gradient(120deg,#ad803d,#f2daa0,#b58a48);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  transition:.3s;
 }
+.gold-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 25px rgba(214,173,98,.2);
+}
+
+/* SECTIONS */
 
 section {
-    padding: 80px 8%;
-    text-align: center;
+  padding:85px 8%;
+  text-align:center;
+}
+
+.section-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:5px;
+  margin-bottom:15px;
 }
 
 h2 {
-    font-size: 30px;
-    margin-bottom: 30px;
-    letter-spacing: 2px;
+  font-family:Georgia,serif;
+  color:var(--light);
+  font-size:clamp(28px,5vw,40px);
+  font-weight:normal;
+  letter-spacing:2px;
+  margin-bottom:30px;
 }
 
-.about p {
-    color: #aaa;
-    line-height: 2;
-    max-width: 750px;
-    margin: auto;
-    font-size: 15px;
+.gold-line {
+  width:55px;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 35px;
 }
+
+/* ABOUT */
+
+.about {background:#0e0b07}
+
+.about-text {
+  max-width:780px;
+  margin:auto;
+  color:var(--muted);
+  font-size:15px;
+  line-height:2;
+}
+
+.about-text strong {color:var(--light)}
 
 .info {
-    margin-top: 30px;
-    color: #aaa;
-    line-height: 2.2;
+  max-width:600px;
+  margin:35px auto 0;
+  padding:25px;
+  background:var(--card);
+  border:1px solid rgba(214,173,98,.25);
+  text-align:left;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.5;
 }
+.info b {color:var(--light)}
 
-.music-card {
-    background: #171717;
-    padding: 35px 20px;
-    border-radius: 15px;
-    max-width: 600px;
-    margin: 20px auto;
-    border: 1px solid #292929;
-}
+/* GALLERY */
 
-.music-card p {
-    color: #aaa;
-    margin-top: 12px;
-}
-
-.links a {
-    display: inline-block;
-    color: white;
-    border: 1px solid #555;
-    padding: 14px 28px;
-    border-radius: 30px;
-    margin: 10px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.links a:hover {
-    background: white;
-    color: black;
-}
-
-.upcoming { background: #141414; }
-
-footer {
-    padding: 35px 15px;
-    text-align: center;
-    border-top: 1px solid #252525;
-    color: #777;
-    font-size: 13px;
-    line-height: 2;
-}
-
-/* PHOTO GALLERY */
-
-.photo-gallery {
-    background: #090909;
-    padding: 80px 6%;
-}
+.photo-gallery {background:#090806}
 
 .gallery-subtitle {
-    color: #999;
-    margin-top: -15px;
-    margin-bottom: 35px;
-    font-size: 14px;
+  color:var(--muted);
+  font-size:13px;
+  margin:-15px 0 35px;
+  letter-spacing:1px;
 }
 
 .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    max-width: 1050px;
-    margin: auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:1100px;
+  margin:auto;
 }
 
 .gallery-grid img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 12px;
-    cursor: pointer;
-    border: 1px solid #292929;
-    transition: transform .3s, opacity .3s;
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  border:1px solid rgba(214,173,98,.3);
+  cursor:pointer;
+  transition:.4s;
 }
 
 .gallery-grid img:hover {
-    transform: scale(1.025);
-    opacity: .85;
+  transform:scale(1.025);
+  border-color:var(--gold);
+  box-shadow:0 10px 30px rgba(214,173,98,.15);
 }
 
-/* FULL SCREEN PHOTO VIEWER */
+/* PHOTO VIEWER */
 
 #photoViewer {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: rgba(0,0,0,.97);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.97);
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
-
-#photoViewer img {
-    max-width: 100%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 5px;
+#largePhoto {
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
 }
-
 #photoViewer .close {
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    font-size: 42px;
-    color: white;
-    cursor: pointer;
+  position:absolute;
+  top:15px;
+  right:25px;
+  color:var(--gold);
+  font-size:42px;
+  cursor:pointer;
 }
 
-@media(max-width:600px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
+/* MUSIC */
 
-    nav a { margin: 0 7px; }
+#music {background:#100d08}
 
-    section { padding: 60px 6%; }
-
-    .gallery-grid { gap: 9px; }
-
-    .gallery-grid img { height: 180px; }
+.music-card {
+  max-width:650px;
+  margin:20px auto;
+  padding:40px 20px;
+  background:linear-gradient(145deg,#21190e,#100d08);
+  border:1px solid rgba(214,173,98,.3);
+  transition:.3s;
+}
+.music-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+.music-card h3 {
+  font-family:Georgia,serif;
+  font-size:25px;
+  color:var(--light);
+  font-weight:normal;
+}
+.music-card p {
+  color:var(--muted);
+  margin-top:15px;
+  font-size:13px;
 }
 
-@media(min-width:800px) {
-    .gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* UPCOMING */
+
+.upcoming {
+  background:#090806;
+  border-top:1px solid rgba(214,173,98,.2);
+  border-bottom:1px solid rgba(214,173,98,.2);
+}
+.upcoming p {
+  color:var(--muted);
+  line-height:2;
+}
+
+/* CONNECT */
+
+#connect {background:#100d08}
+
+.links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px;
+}
+.links a {
+  padding:14px 25px;
+  border:1px solid rgba(214,173,98,.5);
+  color:var(--light);
+  font-size:12px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.links a:hover {
+  background:var(--gold);
+  color:#100c06;
+}
+
+/* FOOTER */
+
+footer {
+  padding:40px 15px;
+  text-align:center;
+  color:#817767;
+  font-size:12px;
+  line-height:2.3;
+  border-top:1px solid rgba(214,173,98,.2);
+}
+footer strong {
+  color:var(--gold);
+  letter-spacing:3px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+  header {
+    flex-direction:column;
+    gap:18px;
+    padding:20px 10px;
+  }
+  nav {
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  nav a {font-size:10px}
+  .hero {min-height:78vh}
+  .hero-photo {width:155px;height:155px}
+  section {padding:65px 6%}
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+  .gallery-grid img {height:190px}
+  .tag {letter-spacing:3px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #intro {animation:none;display:none}
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- CINEMATIC OPENING -->
+
+<div id="intro">
+  <img class="intro-photo"
+       src="Picsart_26-05-31_15-24-33-232.jpg"
+       alt="">
+  <div class="intro-shade"></div>
+
+  <div class="intro-content">
+    <div class="intro-line"></div>
+    <h1>JISHU BARMAN</h1>
+    <p>INDEPENDENT MUSIC ARTIST</p>
+    <div class="intro-line"></div>
+  </div>
+
+  <div class="intro-footer">PRESENTED BY JISHU</div>
+</div>
+
+<!-- NAVIGATION -->
+
 <header>
-    <div class="logo">JISHU BARMAN</div>
-    <nav>
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#music">Music</a>
-        <a href="#connect">Connect</a>
-    </nav>
+  <div class="logo">JISHU BARMAN</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#music">MUSIC</a>
+    <a href="#connect">CONNECT</a>
+  </nav>
 </header>
 
-<!-- HOME -->
+<!-- HOMEPAGE -->
 
-<div class="hero">
-    <img src="Picsart_26-05-31_15-24-33-232.jpg"
-    alt="Jishu Barman"
-    style="width:180px;height:180px;object-fit:cover;border-radius:50%;margin-bottom:20px;">
+<div class="hero" id="home">
 
-    <p class="tag">INDEPENDENT MUSIC ARTIST</p>
-    <h1>JISHU BARMAN</h1>
-    <h3>Feel the Music. Live the Melody.</h3>
+  <img class="hero-photo"
+       src="Picsart_26-05-31_15-24-33-232.jpg"
+       alt="Jishu Barman">
 
-    <a class="btn"
-    href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-    target="_blank" rel="noopener">
-    LISTEN NOW
-    </a>
+  <p class="tag">INDEPENDENT MUSIC ARTIST</p>
+
+  <h1>JISHU BARMAN</h1>
+
+  <h3>Feel the Music. Live the Melody.</h3>
+
+  <a class="gold-btn"
+     href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
+     target="_blank" rel="noopener">
+     LISTEN NOW
+  </a>
+
 </div>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-    <h2>ABOUT THE ARTIST</h2>
+
+  <p class="section-label">THE ARTIST</p>
+  <h2>ABOUT JISHU</h2>
+  <div class="gold-line"></div>
+
+  <div class="about-text">
 
     <p>
-    JISHU BARMAN
-
-    Singer | Songwriter | Music Producer
-
-    About the Artist
-
-    Jishu Barman is an emerging Assamese singer, songwriter, and music producer from Nalbari, Assam, India. With a deep passion for music and creativity, he began his musical journey in 2026, aspiring to create songs that connect with people through emotions, melodies, and meaningful expressions.
-
-    His musical identity is rooted in Assamese music while embracing different musical styles and contemporary sounds. He explores romantic melodies, emotional compositions, soft music, and heartfelt storytelling through his songs.
-
-    Early Life & Background
-
-    Originally from Nalbari, Assam, Jishu Barman developed an interest in music and creative expression from an early stage. His connection with Assamese culture and music continues to influence his artistic vision and creative direction.
-
-    Musical Journey
-
-    Jishu Barman officially began his musical journey in 2026. Starting with a passion for creating original music, he gradually began developing his identity as an independent music artist.
-
-    His journey represents dedication, creativity, and the desire to share original musical experiences with listeners. Every release marks another step in his ongoing musical journey.
-
-    Musical Style & Genre
-
-    Jishu Barman explores a variety of musical styles, including:
-
-    - Assamese Romantic Music
-    - Assamese Melodic Songs
-    - Emotional & Sad Songs
-    - Soft Romantic Music
-    - Lo-fi & Reverb Music
-    - Hindi Romantic Music
-    - Contemporary Music
-
-    Discography
-
-    Jishu Barman's musical releases include:
-
-    - Radha Mor
-    - Jonaki Alohi
-    - Mor Porisoi Tumi
-    - Boruxun r Topal
-    - Prem R Bahi
-    - Tera Mera Afsana
-    - Adhoora Ishq
-    - Nila Rongor Sador
-
-    Artistic Vision
-
-    Jishu Barman aims to create music that touches hearts, tells meaningful stories, and connects with listeners across different generations.
-
-    His vision is to represent Assamese musical creativity on a wider platform and gradually build an international presence while staying connected to his roots.
-
-    Career
-
-    Jishu Barman is an independent music artist currently working on developing his musical catalogue and expanding his presence across digital music platforms.
-
-    Artist: Jishu Barman
-    Profession: Singer, Songwriter & Music Producer
-    Origin: Nalbari, Assam, India
-    Active Since: 2026
-    Genres: Assamese, Romantic, Melodic & Contemporary Music
-
-    Official Presence
-
-    YouTube: Jishu Barman
-    Website: Official Artist Website
-
-    PRESENTED BY JISHU
-
-    © 2026 Jishu Barman. All Rights Reserved.
+      <strong>Jishu Barman</strong> is an emerging Assamese
+      singer, songwriter and music producer from Nalbari,
+      Assam, India. He began his musical journey in 2026
+      with a passion for creating original music.
     </p>
 
-    <div class="info">
-        <p><b>Artist:</b> Jishu Barman</p>
-        <p><b>Born:</b> 2004</p>
-        <p><b>Based in:</b> Nalbari, Assam, India</p>
-        <p><b>Profession:</b> Singer, Songwriter & Music Producer</p>
-        <p><b>Active Since:</b> 2026</p>
-        <p><b>Genre:</b> Assamese Romantic & Melodic</p>
-    </div>
+    <br>
+
+    <p>
+      His musical identity is rooted in Assamese music
+      while exploring romantic melodies, emotional
+      compositions, soft music and contemporary sounds.
+    </p>
+
+    <br>
+
+    <p>
+      Through his music, Jishu aims to connect with
+      listeners through emotions, melodies and meaningful
+      musical storytelling.
+    </p>
+
+    <br>
+
+    <p>
+      His releases include Radha Mor, Jonaki Alohi,
+      Mor Porisoi Tumi, Boruxun r Topal, Prem R Bahi,
+      Tera Mera Afsana, Adhoora Ishq and Nila Rongor Sador.
+    </p>
+
+    <br>
+
+    <p>
+      His vision is to represent Assamese musical creativity
+      on wider platforms while staying connected to his roots.
+    </p>
+
+  </div>
+
+  <div class="info">
+    <p><b>Artist:</b> Jishu Barman</p>
+    <p><b>Born:</b> 2004</p>
+    <p><b>Based in:</b> Nalbari, Assam, India</p>
+    <p><b>Profession:</b> Singer, Songwriter & Music Producer</p>
+    <p><b>Active Since:</b> 2026</p>
+    <p><b>Genres:</b> Assamese, Romantic & Melodic</p>
+  </div>
+
 </section>
 
-<!-- PHOTO GALLERY -->
+<!-- ALL 10 PHOTOS - NO PHOTO DELETED -->
 
 <section class="photo-gallery" id="gallery">
-    <h2>MY PHOTO GALLERY</h2>
-    <p class="gallery-subtitle">Captured Moments • JISHU BARMAN</p>
 
-    <div class="gallery-grid">
+  <p class="section-label">VISUAL COLLECTION</p>
+  <h2>PHOTO GALLERY</h2>
+  <div class="gold-line"></div>
 
-        <img src="1772513475223.jpg" alt="Jishu Barman photo 1" onclick="openPhoto(this)">
-        <img src="1772086174315%20(1).jpg" alt="Jishu Barman photo 2" onclick="openPhoto(this)">
-        <img src="1776511611765.jpg" alt="Jishu Barman photo 3" onclick="openPhoto(this)">
-        <img src="1774624156252.jpg" alt="Jishu Barman photo 4" onclick="openPhoto(this)">
-        <img src="1793478262996.jpg" alt="Jishu Barman photo 5" onclick="openPhoto(this)">
-        <img src="1777051547953.jpg" alt="Jishu Barman photo 6" onclick="openPhoto(this)">
-        <img src="file_000000000a3482119565f0fedc7fee11.jpg" alt="Jishu Barman photo 7" onclick="openPhoto(this)">
-        <img src="Picsart_26-03-29_15-19-14-651%20(1).jpg" alt="Jishu Barman photo 8" onclick="openPhoto(this)">
-        <img src="file_00000000ab2c8211b88766f763dae23b.jpg" alt="Jishu Barman photo 9" onclick="openPhoto(this)">
-        <img src="file_000000004ed882118e173c7d90574a66.jpg" alt="Jishu Barman photo 10" onclick="openPhoto(this)">
+  <p class="gallery-subtitle">
+    Captured Moments • JISHU BARMAN
+  </p>
 
-    </div>
+  <div class="gallery-grid">
+
+    <img src="1772513475223.jpg"
+         alt="Jishu Barman photo 1" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="1772086174315%20(1).jpg"
+         alt="Jishu Barman photo 2" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="1776511611765.jpg"
+         alt="Jishu Barman photo 3" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="1774624156252.jpg"
+         alt="Jishu Barman photo 4" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="1793478262996.jpg"
+         alt="Jishu Barman photo 5" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="1777051547953.jpg"
+         alt="Jishu Barman photo 6" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="file_000000000a3482119565f0fedc7fee11.jpg"
+         alt="Jishu Barman photo 7" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="Picsart_26-03-29_15-19-14-651%20(1).jpg"
+         alt="Jishu Barman photo 8" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="file_00000000ab2c8211b88766f763dae23b.jpg"
+         alt="Jishu Barman photo 9" loading="lazy"
+         onclick="openPhoto(this)">
+
+    <img src="file_000000004ed882118e173c7d90574a66.jpg"
+         alt="Jishu Barman photo 10" loading="lazy"
+         onclick="openPhoto(this)">
+
+  </div>
 </section>
 
-<!-- PHOTO VIEWER -->
+<!-- FULL SCREEN PHOTO VIEWER -->
 
 <div id="photoViewer" onclick="closePhoto()">
-    <span class="close">&times;</span>
-    <img id="largePhoto" src="" alt="Full size photo">
+  <span class="close">&times;</span>
+  <img id="largePhoto" src="" alt="Full size Jishu Barman photo">
 </div>
 
 <!-- MUSIC -->
 
 <section id="music">
-    <h2>MY MUSIC</h2>
 
-    <div class="music-card">
-        <h3>Tumak Loi Jam</h3>
-        <p>Discover my music on Spotify.</p>
+  <p class="section-label">LISTEN TO MY MUSIC</p>
+  <h2>MY MUSIC</h2>
+  <div class="gold-line"></div>
 
-        <a class="btn"
-        href="https://open.spotify.com/track/3AjL1hOV8Gd1nrzptOTFHc"
-        target="_blank" rel="noopener">
-        PLAY SONG
-        </a>
-    </div>
+  <div class="music-card">
+    <h3>Tumak Loi Jam</h3>
+    <p>Discover my music on Spotify.</p>
+    <a class="gold-btn"
+       href="https://open.spotify.com/track/3AjL1hOV8Gd1nrzptOTFHc"
+       target="_blank" rel="noopener">
+       PLAY SONG
+    </a>
+  </div>
 
-    <div class="music-card">
-        <h3>Explore All Releases</h3>
-        <p>Listen to all my released songs.</p>
+  <div class="music-card">
+    <h3>Explore All Releases</h3>
+    <p>Listen to all my released songs.</p>
+    <a class="gold-btn"
+       href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
+       target="_blank" rel="noopener">
+       ALL MUSIC
+    </a>
+  </div>
 
-        <a class="btn"
-        href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-        target="_blank" rel="noopener">
-        ALL MUSIC
-        </a>
-    </div>
 </section>
 
 <!-- UPCOMING -->
 
 <section class="upcoming">
-    <h2>UPCOMING RELEASES</h2>
-    <p style="color:#aaa;">
-    New music coming soon.
+
+  <p class="section-label">COMING SOON</p>
+  <h2>UPCOMING RELEASES</h2>
+  <div class="gold-line"></div>
+
+  <p>
+    New music coming soon.<br>
     Stay connected for updates.
-    </p>
+  </p>
+
 </section>
 
-<!-- SOCIAL LINKS -->
+<!-- SOCIAL MEDIA -->
 
 <section id="connect">
-    <h2>CONNECT WITH ME</h2>
 
-    <p style="color:#aaa;">
+  <p class="section-label">STAY CONNECTED</p>
+  <h2>CONNECT WITH ME</h2>
+  <div class="gold-line"></div>
+
+  <p style="color:#aaa;font-size:14px">
     Follow my musical journey.
-    </p>
+  </p>
 
-    <div class="links">
-        <a href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
-        target="_blank" rel="noopener">Spotify</a>
+  <div class="links">
 
-        <a href="https://www.instagram.com/jiiishuu_/"
-        target="_blank" rel="noopener">Instagram</a>
+    <a href="https://open.spotify.com/artist/1NDyr1dkFt5lDYd9A7wM6a"
+       target="_blank" rel="noopener">SPOTIFY</a>
 
-        <a href="https://youtube.com/@jishubarman_official"
-        target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/jiiishuu_/"
+       target="_blank" rel="noopener">INSTAGRAM</a>
 
-        <a href="https://music.apple.com/us/artist/jishu-barman/1896066984"
-        target="_blank" rel="noopener">Apple Music</a>
-    </div>
+    <a href="https://youtube.com/@jishubarman_official"
+       target="_blank" rel="noopener">YOUTUBE</a>
+
+    <a href="https://music.apple.com/us/artist/jishu-barman/1896066984"
+       target="_blank" rel="noopener">APPLE MUSIC</a>
+
+  </div>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    © 2026 Jishu Barman
-    <br>
-    Official Artist Website
+  <strong>JISHU BARMAN</strong>
+  <br>
+  OFFICIAL ARTIST WEBSITE
+  <br>
+  PRESENTED BY JISHU
+  <br>
+  © 2026 Jishu Barman. All Rights Reserved.
 </footer>
 
 <script>
 function openPhoto(photo) {
-    document.getElementById("largePhoto").src = photo.src;
-    document.getElementById("photoViewer").style.display = "flex";
+  document.getElementById("largePhoto").src = photo.src;
+  document.getElementById("photoViewer").style.display = "flex";
 }
 
 function closePhoto() {
-    document.getElementById("photoViewer").style.display = "none";
-    document.getElementById("largePhoto").src = "";
+  document.getElementById("photoViewer").style.display = "none";
+  document.getElementById("largePhoto").src = "";
 }
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhoto();
+  }
+});
 </script>
 
 </body>
